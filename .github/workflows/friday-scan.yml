@@ -1,6 +1,6 @@
 name: NIFTY 500 Ichimoku Friday Scan
 
-on:
+"on":
   schedule:
     - cron: "30 13 * * 5"
   workflow_dispatch:
