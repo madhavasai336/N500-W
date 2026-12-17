@@ -16,7 +16,7 @@ CSV_URL = os.getenv("NIFTY500_CSV_URL", "https://www.niftyindices.com/Index_Cons
 def get_symbols():
     r = requests.get(CSV_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
     r.raise_for_status()
-    df = pd.read_csv(StringIO(r.text))
+    df = pd.read_csv(StringIO(r.text), engine="python", on_bad_lines="skip")
     col = next((c for c in df.columns if c.strip().lower() == "symbol"), None)
     if col is None:
         raise ValueError("NIFTY 500 CSV has no Symbol column")
